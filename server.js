@@ -1,0 +1,3 @@
+const http=require('http'),fs=require('fs'),path=require('path');
+const root=__dirname;
+http.createServer((req,res)=>{let p=req.url==='/'?'index.html':req.url.split('?')[0].slice(1);p=path.normalize(p).replace(/^\.?(\/)+/,'');const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.statusCode=404;return res.end('404')}const ext=path.extname(f),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg'};res.setHeader('Content-Type',types[ext]||'application/octet-stream');fs.createReadStream(f).pipe(res)}).listen(3002,'0.0.0.0',()=>console.log('Miami Neon Vice http://localhost:3002'));
